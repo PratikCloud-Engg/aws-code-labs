@@ -1,0 +1,8 @@
+{
+    "key" : "value",
+    "empdetails" : {
+        "empid" : 123,
+        "empname" : "John Doe",
+        "empdept" : "Engineering"
+    }
+    }
