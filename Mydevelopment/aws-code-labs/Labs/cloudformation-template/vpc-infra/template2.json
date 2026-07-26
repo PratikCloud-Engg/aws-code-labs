@@ -1,0 +1,26 @@
+{
+  "AWSTemplateFormatVersion" : "2010-09-09",
+
+  "Description" : "This template will create a vpc with public and private subnets, the necessary route tables and security groups",
+
+  "Parameters": {
+    
+  },
+
+  "Resources" : {
+       "myVPC" : {
+           "Type" : "AWS::EC2::VPC",
+           "Properties" : {
+               "CidrBlock" : "10.10.0.0/16",
+               "EnableDnsSupport" : "true",
+               "EnableDnsHostnames" : "true",
+               "Tags" : [ 
+                   {"Key" : "stack", "Value" : "Development"},
+                   {"Key" : "Name", "Value" : "myVPC"}
+               ]
+           }
+       }
+   }
+}
+   
+  

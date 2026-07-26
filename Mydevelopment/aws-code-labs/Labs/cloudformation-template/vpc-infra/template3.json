@@ -1,0 +1,47 @@
+{
+  "AWSTemplateFormatVersion" : "2010-09-09",
+  "Description" : "This template will create a VPC with public and private sunets, an internet gateway, the necessary route tables",
+
+    "Parameters": {
+      "vpcCidr": {
+        "Type": "String",
+        "Default": "10.10.1.0/24"
+      },
+    "vpcName": {
+        "Type": "String",
+        "Default": "myVPC"
+      }
+
+    },
+
+  "Resources" : {
+         "myVPC" : {
+           "Type" : "AWS::EC2::VPC",
+           "Properties" : {
+               "CidrBlock" : {"Ref" : "vpcCidr"},
+               "EnableDnsSupport" : "true",
+               "EnableDnsHostnames" : "true",
+               "Tags" : [ 
+                   {"Key" : "stack", "Value" : "Development"},
+                   {"Key" : "Name", "Value" : {"Ref" : "vpcName"}}
+               ]
+           }
+        },
+        "myinternetgateway" : {
+            "Type" : "AWS::EC2::InternetGateway",
+            "Properties" : {
+                "Tags" : [
+                    {"Key" : "stack", "Value" : "Development"},
+                    {"Key" : "Name", "Value" : "myinternetgateway"}
+                ]
+            }
+        },
+        "myVPCGatewayAttachment" : {
+            "Type" : "AWS::EC2::VPCGatewayAttachment",
+            "Properties" : {
+                "VpcId" : { "Ref" : "myVPC" },
+                "InternetGatewayId" : { "Ref" : "myinternetgateway" }
+            }
+        }
+  }
+}
